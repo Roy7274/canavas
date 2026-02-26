@@ -1,4 +1,5 @@
 import type { Project } from './types'
+import { generateId } from './utils'
 
 const STORAGE_KEY = 'lovart-prototype-projects'
 
@@ -19,7 +20,7 @@ export function saveProjects(projects: Project[]) {
 }
 
 export function createProject(name: string): Project {
-  const id = crypto.randomUUID()
+  const id = generateId()
   const project: Project = {
     id,
     name: name || '未命名项目',

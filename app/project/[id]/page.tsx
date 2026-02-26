@@ -13,6 +13,7 @@ import { AssetTopBar } from '@/components/AssetTopBar'
 import type { CanvasAsset, Viewport, Tool, ChatMessage } from '@/lib/types'
 import { getProjects, updateProject } from '@/lib/projects'
 import { getCanvasAssets, saveCanvasAssets, getViewport, saveViewport } from '@/lib/canvas-store'
+import { generateId } from '@/lib/utils'
 import { getChatMessages, saveChatMessages, addChatMessage } from '@/lib/chat-store'
 import type { AnchorRect } from '@/components/ImageGeneratorPanel'
 
@@ -87,7 +88,7 @@ export default function ProjectPage() {
   }, [configuringAssetId, assets, viewport, mounted])
 
   const handleAddAsset = useCallback((asset: Omit<CanvasAsset, 'id'>) => {
-    const id = crypto.randomUUID()
+    const id = generateId()
     setAssets((prev) => [...prev, { ...asset, id }])
     return id
   }, [])

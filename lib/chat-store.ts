@@ -1,4 +1,5 @@
 import type { ChatMessage } from './types'
+import { generateId } from './utils'
 
 const PREFIX = 'lovart-chat-'
 
@@ -21,7 +22,7 @@ export function saveChatMessages(projectId: string, messages: ChatMessage[]) {
 export function addChatMessage(projectId: string, message: Omit<ChatMessage, 'id' | 'createdAt'>) {
   const msg: ChatMessage = {
     ...message,
-    id: crypto.randomUUID(),
+    id: generateId(),
     createdAt: Date.now(),
   }
   const list = getChatMessages(projectId)
